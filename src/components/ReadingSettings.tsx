@@ -84,6 +84,9 @@ export function ReadingSettings() {
         <div className="reading-row"><span>{t("字幕列表")}</span>
           <Seg value={below ? "below" : "side"} options={[["side", t("右侧栏")], ["below", t("播放器下方")]]} onChange={(v) => useLayout.getState().put({ transcriptBelow: v === "below" })} />
         </div>
+        <div className="reading-row"><span>{t("译文位置")}</span>
+          <Seg value={settings.translationBelow ? "below" : "above"} options={[["above", t("原文上方")], ["below", t("原文下方")]]} onChange={(v) => save({ translationBelow: v === "below" })} />
+        </div>
         <label className="check"><input type="checkbox" checked={settings.audioNextLine === true} onChange={(e) => save({ audioNextLine: e.target.checked })} /> {t("音频节目提前显示下一句")}</label>
       </section>
 

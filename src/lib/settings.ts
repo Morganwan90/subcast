@@ -68,6 +68,8 @@ export interface Settings {
   /** AI answers and guides text size, 0.85–1.5 (1 = 14px). */
   chatScale?: number;
   audioNextLine?: boolean;
+  /** Bilingual subtitles: the translation under the original line instead of above it (unset: above). */
+  translationBelow?: boolean;
   skipBack?: number;
   skipForward?: number;
   autoNext?: boolean;

@@ -63,7 +63,7 @@ export function setSubLift(v: number) {
 
 export function useReadingSettings() {
   // Only these fields: subscribing to all settings re-rendered the whole app on any change.
-  const s = useStore(useShallow((x) => ({ subtitleSize: x.settings.subtitleSize, subtitleScale: x.settings.subtitleScale, subtitleOrigScale: x.settings.subtitleOrigScale, subtitleLift: x.settings.subtitleLift, subtitleFont: x.settings.subtitleFont, subtitleLook: x.settings.subtitleLook, chatSize: x.settings.chatSize, chatScale: x.settings.chatScale, audioNextLine: x.settings.audioNextLine })));
+  const s = useStore(useShallow((x) => ({ subtitleSize: x.settings.subtitleSize, subtitleScale: x.settings.subtitleScale, subtitleOrigScale: x.settings.subtitleOrigScale, subtitleLift: x.settings.subtitleLift, subtitleFont: x.settings.subtitleFont, subtitleLook: x.settings.subtitleLook, chatSize: x.settings.chatSize, chatScale: x.settings.chatScale, audioNextLine: x.settings.audioNextLine, translationBelow: x.settings.translationBelow })));
   useEffect(() => {
     const root = document.documentElement.style;
     root.setProperty("--sub-scale", String(subScale(s)));
@@ -75,5 +75,6 @@ export function useReadingSettings() {
     root.setProperty("--sub-font", f ? `${f.family}, var(--font, system-ui)` : "inherit");
     document.documentElement.dataset.subLook = s.subtitleLook ?? "outline";
     document.documentElement.dataset.nextLine = s.audioNextLine ? "on" : "off";
-  }, [s.subtitleSize, s.subtitleScale, s.subtitleOrigScale, s.subtitleLift, s.subtitleFont, s.subtitleLook, s.chatSize, s.chatScale, s.audioNextLine]);
+    document.documentElement.dataset.transPos = s.translationBelow ? "below" : "above";
+  }, [s.subtitleSize, s.subtitleScale, s.subtitleOrigScale, s.subtitleLift, s.subtitleFont, s.subtitleLook, s.chatSize, s.chatScale, s.audioNextLine, s.translationBelow]);
 }
