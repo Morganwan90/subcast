@@ -102,7 +102,10 @@ const Row = memo(function Row({ seg, i, k, zh, active, playingActive, mode, pend
   const showZh = mode !== "original";
   // "中文" means Chinese only, learning mode or not; a line not translated yet shows its original meanwhile.
   const showOrig = mode !== "translation" || (!zh && !pending);
+  // Settings › 字幕 › 译文位置. Swapped in the DOM, not with CSS order, so drag-selecting and copying follow what is seen.
+  const below = useStore((s) => s.settings.translationBelow === true);
   const setRef = useCallback((el: HTMLDivElement | null) => { registerRow?.(k, el); }, [registerRow, k]);
+  const zhLine = showZh && (zh ? <p className="zh">{highlight(zh, query)}</p> : pending ? <span className="skeleton" /> : null);
   const line = (
     <div
       ref={registerRow && !hl ? setRef : undefined}
@@ -127,8 +130,9 @@ const Row = memo(function Row({ seg, i, k, zh, active, playingActive, mode, pend
         {clock(seg.start)}
       </span>
       <div className="line-text">
-        {showZh && (zh ? <p className="zh">{highlight(zh, query)}</p> : pending ? <span className="skeleton" /> : null)}
+        {!below && zhLine}
         {showOrig && <p className="orig">{marks && !query ? <LearnText text={seg.text} marks={marks} /> : highlight(seg.text, query)}</p>}
+        {below && zhLine}
       </div>
     </div>
   );
